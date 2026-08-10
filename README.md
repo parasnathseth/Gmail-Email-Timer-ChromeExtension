@@ -47,12 +47,6 @@ This extension has a few key limitations:
 
 ---
 
-## Installation
-
-### From the Chrome Web Store
-
-- **Coming Soon!**
-
 ### For Local Development
 
 If you want to load the extension from this source code:
