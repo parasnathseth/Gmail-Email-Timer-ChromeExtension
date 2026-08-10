@@ -1,9 +1,7 @@
 # Gmail Email Timer ⏱️
 
 * An extension that adds a timer to your Gmail email drafts and roasts you if you take too long! ⌛
-* **[]()** **Get it on the Chrome Web Store Soon!** (Currently in Development 🚀)
-
----
+* **[Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/gmail-email-timer/lmghcoogakahhopibeogejnepdlfngei)**
 
 ## What It Does
 
