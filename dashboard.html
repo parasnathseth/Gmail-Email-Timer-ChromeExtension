@@ -3,28 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Email Timer Analytics</title>
+    <title>Gmail Email Timer</title>
     <link rel="stylesheet" href="dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <div id="loading" class="state-message">Loading data...</div>
-        <div id="empty-state" class="state-message hidden">No session data yet. Go write some emails!</div>
-        <div id="analytics-content" class="hidden">
-            <div class="stat-card">
-                <div id="average-time" class="big-stat">00:00</div>
-                <div class="stat-label">Average time spent writing per email</div>
-            </div>
-            
-            <div class="secondary-stats">
-                <div class="stat-item">
-                    <span class="stat-title">Total Time:</span>
-                    <span id="total-time" class="stat-value">00:00</span>
-                </div>
-            </div>
+    <header class="header">
+        <div class="brand">
+            <span class="brand-icon" aria-hidden="true">⏱</span>
+            <span class="brand-name">Email Timer</span>
         </div>
-    </div>
+        <button type="button" class="icon-button open-settings" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2.4h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.67 8.88a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/>
+            </svg>
+        </button>
+    </header>
+
+    <main>
+        <div id="loading" class="state-message">Loading…</div>
+
+        <div id="empty-state" class="state-message hidden">
+            <p class="empty-title">No drafts timed yet</p>
+            <p>Open a new email, reply or forward in Gmail and the timer starts automatically.</p>
+        </div>
+
+        <div id="analytics-content" class="hidden">
+            <section class="hero">
+                <div class="hero-label">Average time per draft</div>
+                <div id="average-time" class="hero-value">0:00</div>
+                <div id="target-comparison" class="pill"></div>
+            </section>
+
+            <section class="totals" aria-label="Time spent writing">
+                <div class="totals-title">Time spent writing</div>
+                <div class="totals-row">
+                    <div class="total">
+                        <span id="today-time" class="total-value">0s</span>
+                        <span class="total-label">Today</span>
+                    </div>
+                    <div class="total">
+                        <span id="week-time" class="total-value">0s</span>
+                        <span class="total-label">Last 7 days</span>
+                    </div>
+                    <div class="total">
+                        <span id="total-time" class="total-value">0s</span>
+                        <span class="total-label">All time</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <span id="settings-summary">Target 3:00</span>
+        <button type="button" class="link-button open-settings">Change</button>
+    </footer>
+
+    <script src="settings.js"></script>
     <script src="dashboard.js"></script>
 </body>
 </html>
