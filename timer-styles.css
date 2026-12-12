@@ -64,3 +64,9 @@
   /* This creates the triangle pointing down */
   border-color: #c0392b transparent transparent transparent;
 }
+/* The timer once a draft goes over the user's target time */
+.gmt-over-target .gmt-timer-display {
+  color: #fff;
+  background-color: #c0392b;
+  transition: background-color 0.4s ease-out, color 0.4s ease-out;
+}

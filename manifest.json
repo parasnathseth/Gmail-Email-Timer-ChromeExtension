@@ -2,19 +2,34 @@
   "manifest_version": 3,
   "name": "Gmail Email Timer",
   "version": "1.0.0",
-  "description": "Adds a timer to the Gmail compose window to...encourage brevity. Just try not to let the timer run past 3 minutes!",
-  "permissions": ["storage"],
+  "description": "Adds a timer to the Gmail compose window to...encourage brevity. Set your own target time, and get roasted if you go over it!",
+  "permissions": [
+    "storage"
+  ],
   "action": {
     "default_popup": "dashboard.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   },
   "background": {
     "service_worker": "dev/background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://mail.google.com/*"],
-      "js": ["roasts.js", "content.js", "dev/content-reload.js"],
-      "css": ["timer-styles.css"]
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "roasts.js",
+        "content.js",
+        "dev/content-reload.js"
+      ],
+      "css": [
+        "timer-styles.css"
+      ]
     }
   ]
 }

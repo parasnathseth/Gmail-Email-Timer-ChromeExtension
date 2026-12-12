@@ -11,9 +11,11 @@
 
 ## What's Going to be Added
 
-- Analytics and Trends:
-    - In the future, it will allow you to see how long you spend on emails on average, time spent on drafting emails in a day and show you trends over time. 
-    - It will also track the number of times you've been roasted since installation 🔥
+- More analytics and trends:
+    - A graph of your average time per email over the past weeks
+    - Average drafting time per recipient
+    - Writing speed (time per word) for sent emails
+    - How many times you've been roasted since installation 🔥
 
 ---
 
@@ -32,9 +34,11 @@
 
 ## Features
 
-* **Automatic Timer:** Starts a timer in the "New Message" header the moment you click "Compose".
-* **Random Roasts:** Displays a random, humorous "roast" every few minutes to keep you on your toes.
-* **Auto-Stop:** The timer stops and cleans up automatically when you send or discard the email.
+* **Automatic Timer:** Starts a timer the moment you open a new message, reply or forward.
+* **Your Own Target:** Set how long an email should take. The timer shows it (e.g. `1:23 / 3:00`) and turns red when you go over.
+* **Random Roasts:** Go over your target and a random, humorous "roast" pops up, with a fresh one every few minutes. Prefer no jokes? Choose "just turn the timer red" or "do nothing" in settings.
+* **Stats:** Click the extension's icon to see your average and total time spent writing emails.
+* **Auto-Stop:** The timer stops and cleans up automatically when you send, discard or close the email.
 
 ---
 

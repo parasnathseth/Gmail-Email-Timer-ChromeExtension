@@ -30,6 +30,8 @@ for (const script of manifest.content_scripts ?? []) {
 //    styles and images that the popup page loads.
 const files = new Set([
   manifest.action?.default_popup,
+  manifest.options_ui?.page,
+  manifest.options_page,
   manifest.background?.service_worker,
   ...(manifest.content_scripts ?? []).flatMap((s) => [...(s.js ?? []), ...(s.css ?? [])]),
   ...Object.values(manifest.icons ?? {}),

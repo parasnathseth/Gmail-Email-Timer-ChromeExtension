@@ -1,7 +1,22 @@
 console.log("Email Timer script loaded.");
 
-const FIRST_ROAST_TIME = 180; // 3 minutes
-const SUBSEQUENT_ROAST_TIME = 120; // 2 minutes
+// User settings (settings.js). Start from the defaults and update once storage answers.
+let settings = { ...GMT_DEFAULT_SETTINGS };
+const activeTimers = new Set();
+
+gmtLoadSettings().then((loaded) => {
+  settings = loaded;
+  activeTimers.forEach((timer) => timer.applySettings());
+});
+
+// Apply changes from the settings page to drafts that are already open.
+chrome.storage.onChanged.addListener((_changes, areaName) => {
+  if (areaName !== 'sync') return;
+  gmtLoadSettings().then((loaded) => {
+    settings = loaded;
+    activeTimers.forEach((timer) => timer.applySettings());
+  });
+});
 
 // Selectors for key elements
 const COMPOSE_BUTTON_SELECTOR = '[role="button"][gh="cm"]';
@@ -38,6 +53,7 @@ class Timer {
 
     this.createUI();
     this.findAndBindControls();
+    activeTimers.add(this);
   }
 
   createUI() {
@@ -46,7 +62,7 @@ class Timer {
 
     this.timerDisplay = document.createElement('div');
     this.timerDisplay.className = 'gmt-timer-display';
-    this.timerDisplay.textContent = '0:00';
+    this.updateTimerDisplay();
 
     this.roastBubble = document.createElement('div');
     this.roastBubble.className = 'gmt-roast-bubble';
@@ -98,24 +114,38 @@ class Timer {
     }
 
     this.seconds++;
-    this.updateTimerDisplay();
+    this.applySettings();
 
-    let shouldRoast = false;
-    if (this.seconds === FIRST_ROAST_TIME) {
-      shouldRoast = true;
-    } else if (this.seconds > FIRST_ROAST_TIME && (this.seconds - FIRST_ROAST_TIME) % SUBSEQUENT_ROAST_TIME === 0) {
-      shouldRoast = true;
-    }
-
-    if (shouldRoast) {
+    // First roast at the target, then one every repeatMinutes.
+    const targetSeconds = Math.round(settings.targetMinutes * 60);
+    const repeatSeconds = Math.round(settings.repeatMinutes * 60);
+    const secondsOver = this.seconds - targetSeconds;
+    if (settings.overTimeAction === 'roast' && secondsOver >= 0 && secondsOver % repeatSeconds === 0) {
       this.showRoast();
     }
   }
 
+  /**
+   * Updates the timer text, the red over-target style and the roast bubble for the current settings.
+   */
+  applySettings() {
+    this.updateTimerDisplay();
+
+    const targetSeconds = Math.round(settings.targetMinutes * 60);
+    const isOverTarget = this.seconds >= targetSeconds;
+    this.container.classList.toggle('gmt-over-target', isOverTarget && settings.overTimeAction !== 'nothing');
+
+    // Hide the roast if roasts were turned off, or the target was raised above the current time.
+    if (settings.overTimeAction !== 'roast' || !isOverTarget) {
+      this.roastBubble.classList.remove('visible');
+    }
+  }
+
   updateTimerDisplay() {
-    const minutes = Math.floor(this.seconds / 60);
-    const displaySeconds = this.seconds % 60;
-    this.timerDisplay.textContent = `${minutes}:${displaySeconds < 10 ? '0' : ''}${displaySeconds}`;
+    const elapsed = gmtFormatTime(this.seconds);
+    this.timerDisplay.textContent = settings.showTarget
+      ? `${elapsed} / ${gmtFormatTime(settings.targetMinutes * 60)}`
+      : elapsed;
   }
 
   /**
@@ -145,6 +175,7 @@ class Timer {
   destroy() {
     if (this.isDestroyed) return;
     this.isDestroyed = true;
+    activeTimers.delete(this);
 
     if (this.intervalId) {
       clearInterval(this.intervalId);
@@ -171,6 +202,10 @@ class Timer {
     if (this.seconds < 1) {
       return;
     }
+    // After the extension is reloaded or updated, this old copy of the script can't reach storage.
+    if (!chrome.runtime?.id) {
+      return;
+    }
 
     const session = {
       date: new Date().toISOString(),
@@ -195,7 +230,7 @@ function observeForComposeWindows() {
     const observer = new MutationObserver((mutations) => {
         mutations.forEach((mutation) => {
             if (mutation.addedNodes.length === 0) return;
- .000
+
             for (const node of mutation.addedNodes) {
                 // We only care about element nodes
                 if (node.nodeType !== Node.ELEMENT_NODE) continue;

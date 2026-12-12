@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Email Timer Settings</title>
+    <link rel="stylesheet" href="options.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="card">
+        <h1>Gmail Email Timer settings</h1>
+        <p class="intro">Changes save automatically and apply to drafts that are already open.</p>
+
+        <form id="settings-form" novalidate>
+            <div class="field">
+                <label for="target-minutes">Target time per email</label>
+                <div class="input-row">
+                    <input id="target-minutes" name="targetMinutes" type="number" min="0.5" max="60" step="0.5" required>
+                    <span class="unit">minutes</span>
+                </div>
+                <p class="help">The timer turns red once a draft takes longer than this.</p>
+            </div>
+
+            <fieldset class="field">
+                <legend>When a draft goes over the target</legend>
+                <label class="choice">
+                    <input type="radio" name="overTimeAction" value="roast">
+                    <span><strong>Roast me</strong>: the timer turns red and a joke pops up</span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="overTimeAction" value="highlight">
+                    <span><strong>Just turn the timer red</strong>: no jokes</span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="overTimeAction" value="nothing">
+                    <span><strong>Do nothing</strong>: only show the timer</span>
+                </label>
+            </fieldset>
+
+            <div class="field" id="repeat-field">
+                <label for="repeat-minutes">Show a new roast every</label>
+                <div class="input-row">
+                    <input id="repeat-minutes" name="repeatMinutes" type="number" min="0.5" max="60" step="0.5" required>
+                    <span class="unit">minutes</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="choice">
+                    <input type="checkbox" name="showTarget" id="show-target">
+                    <span>Show the target next to the timer, like <code>1:23 / 3:00</code></span>
+                </label>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="reset" class="secondary">Reset to defaults</button>
+                <span id="status" class="status" role="status" aria-live="polite"></span>
+            </div>
+        </form>
+    </main>
+    <script src="settings.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>
