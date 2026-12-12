@@ -1,0 +1,9 @@
+{
+  "name": "gmail-email-timer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/reload-server.mjs",
+    "package": "node dev/package.mjs"
+  }
+}

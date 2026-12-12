@@ -7,10 +7,13 @@
   "action": {
     "default_popup": "dashboard.html"
   },
+  "background": {
+    "service_worker": "dev/background.js"
+  },
   "content_scripts": [
     {
       "matches": ["https://mail.google.com/*"],
-      "js": ["roasts.js", "content.js"],
+      "js": ["roasts.js", "content.js", "dev/content-reload.js"],
       "css": ["timer-styles.css"]
     }
   ]

@@ -57,3 +57,27 @@ If you want to load the extension from this source code:
 4.  Click the **"Load unpacked"** button.
 5.  Select the folder where you saved this project.
 6.  Open (or refresh) Gmail, and you should see the timer when you click "Compose"!
+
+You only need to load it once: Chrome reads the files straight from this folder.
+
+#### Auto-reload while developing
+
+Needs [Node.js](https://nodejs.org) 20 or later. In this folder, run:
+
+```bash
+npm run dev
+```
+
+Leave it running, then switch to (or refresh) your Gmail tab once so the extension connects. After that, every time you save a file the extension reloads itself and your Gmail tabs refresh, so there's no need to click reload on `chrome://extensions`. A Gmail tab with a draft open waits until you close the draft before refreshing.
+
+If you just added the extension or changed `manifest.json`, click reload on `chrome://extensions` once first.
+
+The reload code lives in `dev/`. It only runs while `npm run dev` is running and the extension is loaded unpacked, so people who load the extension from this repo without running it don't get it. It's never included in the store zip.
+
+#### Publishing to the Chrome Web Store
+
+```bash
+npm run package
+```
+
+This creates `dist/gmail-email-timer-<version>.zip` without the dev reload code. Bump `version` in `manifest.json` first, then upload the zip in the Chrome Web Store developer dashboard.

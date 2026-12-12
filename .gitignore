@@ -1,0 +1,5 @@
+dist/
+node_modules/
+.DS_Store
+# Written by `npm run dev`; holds the reload secret
+dev/dev-config.json
