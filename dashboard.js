@@ -22,6 +22,32 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   contentEl.classList.remove('hidden');
   renderStats(sessions, settings);
+  await setUpTrendChart(sessions, settings);
+
+  // Range buttons above the chart; the chosen range is remembered for next time.
+  async function setUpTrendChart(sessions, settings) {
+    const targetSeconds = settings.targetMinutes * 60;
+    const buttons = document.querySelectorAll('.range-buttons button');
+    const chartEl = document.getElementById('trend-chart');
+    document.getElementById('trend-target').textContent = `Target ${gmtFormatTime(targetSeconds)}`;
+
+    const show = (rangeKey) => {
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.range === rangeKey)));
+      const unit = GMT_CHART_RANGES[rangeKey].unit;
+      document.getElementById('trend-unit').textContent = { day: 'Daily', week: 'Weekly', month: 'Monthly' }[unit] + ' average';
+      gmtRenderTrendChart(chartEl, sessions, rangeKey, targetSeconds);
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        show(button.dataset.range);
+        chrome.storage.local.set({ popupChartRange: button.dataset.range });
+      })
+    );
+
+    const { popupChartRange } = await chrome.storage.local.get({ popupChartRange: GMT_DEFAULT_CHART_RANGE });
+    show(popupChartRange in GMT_CHART_RANGES ? popupChartRange : GMT_DEFAULT_CHART_RANGE);
+  }
 
   function renderStats(sessions, settings) {
     const totalSeconds = sumSeconds(sessions);

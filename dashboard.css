@@ -10,6 +10,8 @@
     --good-text: #047857;
     --bad-bg: #fef2f2;
     --bad-text: #b91c1c;
+    --chart-bar: #257de0;
+    --chart-bar-active: #1a63b8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +26,8 @@
         --good-text: #6ee7b7;
         --bad-bg: #3a1a1a;
         --bad-text: #fca5a5;
+        --chart-bar: #338ced;
+        --chart-bar-active: #5aa5f5;
     }
 }
 
@@ -218,4 +222,192 @@ button {
 
 .link-button:hover {
     text-decoration: underline;
+}
+
+/* Trend chart */
+.trend {
+    margin: 0 12px 12px;
+}
+
+.trend-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.range-buttons {
+    display: flex;
+    padding: 2px;
+    gap: 2px;
+    background-color: var(--surface-color);
+    border-radius: 8px;
+}
+
+.range-buttons button {
+    border: 0;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+}
+
+.range-buttons button:hover {
+    color: var(--text-primary);
+}
+
+.range-buttons button[aria-pressed="true"] {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.range-buttons button:focus-visible,
+.chart-hit:focus-visible,
+.chart-table summary:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
+}
+
+.trend-key {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 2px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.key-bar {
+    width: 8px;
+    height: 10px;
+    border-radius: 2px 2px 0 0;
+    background-color: var(--chart-bar);
+}
+
+.key-target {
+    width: 16px;
+    margin-left: 8px;
+    border-top: 1.5px dashed var(--text-secondary);
+}
+
+.trend-chart {
+    position: relative;
+}
+
+.chart-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.chart-grid {
+    stroke: var(--border-color);
+    stroke-width: 1;
+}
+
+.chart-tick {
+    font-size: 9px;
+    fill: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-value {
+    font-size: 10px;
+    font-weight: 600;
+    fill: var(--text-primary);
+    /* A halo in the background colour keeps the label readable where it crosses the target line */
+    stroke: var(--bg-color);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
+
+.chart-bar {
+    fill: var(--chart-bar);
+    transition: fill 0.15s;
+}
+
+.chart-bar.active {
+    fill: var(--chart-bar-active);
+}
+
+.chart-target {
+    stroke: var(--text-secondary);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+}
+
+.chart-hit {
+    fill: transparent;
+    outline: none;
+}
+
+.chart-tooltip {
+    position: absolute;
+    top: -6px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.chart-tooltip strong {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.chart-table summary {
+    font-size: 11px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-top: 4px;
+    width: max-content;
+    border-radius: 4px;
+}
+
+.chart-table table {
+    width: 100%;
+    margin-top: 6px;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+    text-align: left;
+    padding: 3px 4px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chart-table th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.chart-table th:not(:first-child),
+.chart-table td:not(:first-child) {
+    text-align: right;
 }
